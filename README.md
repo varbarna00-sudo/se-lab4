@@ -37,4 +37,33 @@ The project represents an alpha version of a spaceship.
 - For the GT4500 ship the rules for firing torpedoes can be found in the Javadoc comment of method `fireTorpedos`. They are already partially implemented.
 - There are currently two tests (`GT4500Test`), but be aware that they are not proper unit tests, as they do not isolate the dependencies of the tested class.
 
+Tesztek:
+1/- For the first time the primary store is fired.
+Tesztelt követelmény: a GT4500 elsődleges raktárában van torpedó
+Előfeltételek (kiindulási állapot): Van legalább 1 torpedó az elsődleges raktárban.
+A teszt lépései: Létrehozunk egy hajót aminek az elsődleges raktárban legalább 1 torpedó van (mondjuk 0%-os hibával) a másik raktár pedig 100%-os hibával (1) vannak torpedók. (GT4500,3,0,1,1)
+Majd lövünk 2-szer (TORPEDO,SINGLE)
+A 2. lövés FAIL lesz.
+Elvárt kimenet/eredmény: Mivel FAIL a 2. lövés, így az elsővel kezdte a lövést, mivel ha másodlagossal kezdene, azonnal fail lenne!
+
+2/- To give some cooling time to the torpedo stores, torpedo stores are fired alternating.
+Tesztelt követelmény: a GT4500 felvátlva lövi a torpedókat!
+Előfeltételek (kiindulási állapot): Van legalább 1 torpedó mind2 raktárban.
+A teszt lépései: Hasonlóan mint az első tesztben - az elsődlegesbe több rakétát helyezünk el, mint a 2.-ba, és még a hibarátát és 0-nál nagyobbra válasszuk, ugyanis ha előbb elhibásodik a második raktár, mint ahogy kifogyna az első, az azt jelenti, hogy felváltva lövi ki őket! Legyenek ugyanazok a paraméterek! (GT4500,3,0,1,1)
+Lőjjünk 2-szer! (TORPEDO,SINGLE)
+A 2. lövés FAIL lesz.
+Elvárt kimenet/eredmény: Mivel FAIL a 2. lövés, így az elsővel kezdte a lövést, majd a másodlagossal folytatta, tehát felvátlva lő!
+
+3/- But if the store next in line is empty, the ship tries to fire the other store
+Tesztelt követelmény: Ha üres az egyik, akkor a másikkal próbál lőni!
+Előfeltételek (kiindulási állapot): Van legalább 1 torpedó a hajóban
+A teszt lépései: Válasszunk egy olyan hajót, aminek az elsőben nincs, és csak a 2.-ban van torpedója! Mivel az 1. teszt miatt tudjuk, hogy az elsővel kezdené, de ott nincs torpedó, így csak a másodlagossal fog tudni lőni! Legyen: (GT4500,0,0,1,0)
+Majd lőjjünk! (TORPEDO,SINGLE)
+Az első lövés SUCCESS lesz!
+Elvárt kimenet/eredmény: Az első lövésnél SUCCESS lesz azeredmény
+
+4/- If the fired store reports a failure, the ship does not try to fire the other one.
+Tesztelt követelmény: Ha nem sikerül az adott raktárból lőni, akkor nem próbál meg a másikkal!
+Előfeltételek (kiindulási állapot)...
+
 The code can be built, but due to missing features one of the tests fails. The first exercise will be to fix this.
